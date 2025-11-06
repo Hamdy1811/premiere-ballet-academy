@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premier Ballet Academy IMC Strategy Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #5B21B6; /* Deep Violet */
+            --secondary-color: #FBBF24; /* Amber/Gold */
+            --background-color: #F8FAFC;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background-color);
+        }
+        .nav-item {
+            cursor: pointer;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+        }
+        .nav-item:hover {
+            background-color: rgba(91, 33, 178, 0.1);
+            color: var(--primary-color);
+        }
+        .nav-item.active {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(91, 33, 178, 0.4);
+        }
+        .content-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: opacity 0.3s;
+        }
+        .budget-table th, .budget-table td {
+            padding: 10px;
+            border-bottom: 1px solid #E5E7EB;
+            text-align: left;
+        }
+        .budget-table th {
+            background-color: #F9FAFB;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <div class="flex flex-col lg:flex-row min-h-screen">
+        <!-- Sidebar Navigation -->
+        <nav id="sidebar" class="bg-white lg:w-64 p-6 shadow-xl lg:flex-shrink-0 lg:sticky lg:top-0 h-auto lg:h-screen z-10">
+            <div class="text-2xl font-bold mb-8 text-gray-800 flex items-center">
+                <svg class="w-6 h-6 mr-2 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v3m2-3c.4 0 .7.3.7.7v3.3c0 .4-.3.7-.7.7h-4c-.4 0-.7-.3-.7-.7v-3.3c0-.4.3-.7.7-.7h4zm0 0V8m-2 12c-4.4 0-8-3.6-8-8s3.6-8 8-8 8 3.6 8 8-3.6 8-8 8z"></path></svg>
+                <span class="text-violet-700">Premier</span> Strategy
+            </div>
+
+            <div class="space-y-2">
+                <a class="nav-item active" data-section="dashboard">Dashboard (IMC Overview)</a>
+                <a class="nav-item" data-section="budget">Budget Breakdown</a>
+                <a class="nav-item" data-section="action-plan">90-Day Action Plan</a>
+                <a class="nav-item" data-section="platforms">Platforms & Tools</a>
+                <a class="nav-item" data-section="content-strategy">Inspirational Content Strategy</a>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 p-6 lg:p-10">
+            <h1 class="text-3xl lg:text-4xl font-extrabold text-gray-900 mb-6" id="main-title">Dashboard (IMC Overview)</h1>
+            <div id="content-container" class="space-y-10">
+
+                <!-- 1. DASHBOARD Section -->
+                <section data-content="dashboard" class="content-card">
+                    <h2 class="text-2xl font-bold text-violet-700 mb-4">Core Campaign Summary</h2>
+                    <div class="text-gray-700 space-y-4">
+                        <p class="leading-relaxed">The Integrated Marketing Communications (IMC) plan for Premier Ballet Academy is a **90-day strategy** focused on positioning the school as the **definitive pathway for serious ballet training in Cairo**, leveraging the verifiable professional legacies of co-founders **Ahmed Yehya and Anja Ahcin**.</p>
+                        <hr>
+                        <h3 class="text-xl font-semibold text-gray-800">Core Strategic Foundation</h3>
+                        <ul class="list-disc list-inside space-y-2 ml-4">
+                            <li>**Core Campaign Message:** **"Beyond a Hobby: Serious Ballet Training from Cairo's Masters"**.</li>
+                            <li>**Unique Market Position:** Position the Academy as a legitimate pathway to professional careers, capitalizing on the prestige of the Cairo Opera House and the founders’ continuous active influence.</li>
+                            <li>**Branding Narrative (Bifacial):** Fuses **Ahmed Yehya's institutional authority** (Deputy Manager of the Cairo Opera Ballet Company since early 2021) with **Anja Ahcin's global pedigree** (international competition winner, 3rd place in Premio Roma Competition 2006).</li>
+                        </ul>
+                        <hr>
+                        <h3 class="text-xl font-semibold text-gray-800">The Three Strategic Pillars</h3>
+                        <div class="grid md:grid-cols-3 gap-6 mt-4">
+                            <!-- Pillar 1 -->
+                            <div class="p-4 bg-purple-50 rounded-lg border-l-4 border-violet-500">
+                                <h4 class="font-bold text-violet-600">1. High-Value Content & Social Proof</h4>
+                                <p class="text-sm mt-1 text-gray-600">Focuses on foundational authority via detailed biographies, the "Meet the Masters" video series, "Life of a Premier Dancer" Reels, and Parent Testimonials.</p>
+                            </div>
+                            <!-- Pillar 2 -->
+                            <div class="p-4 bg-purple-50 rounded-lg border-l-4 border-violet-500">
+                                <h4 class="font-bold text-violet-600">2. Lead Generation & Conversion</h4>
+                                <p class="text-sm mt-1 text-gray-600">Implements sales funnels: "Premier First Step" (beginners), "Professional Prep Day" (advanced), "Premier Circle" Referral Program, Email, and WhatsApp marketing.</p>
+                            </div>
+                            <!-- Pillar 3 -->
+                            <div class="p-4 bg-purple-50 rounded-lg border-l-4 border-violet-500">
+                                <h4 class="font-bold text-violet-600">3. Community & Authority</h4>
+                                <p class="text-sm mt-1 text-gray-600">Positions local expertise via "Behind the Pointe Shoe" Workshops, Elite School Partnerships, "Ballet in the Mall Events," and local business collaboration.</p>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800 mt-6">Cornerstone Event and Implementation</h3>
+                        <p class="text-sm text-gray-600">The **10-Year Anniversary Event** in Month 3 is the centerpiece. The primary venue goal is the **Cairo Opera House Main Hall** to link directly to the founders' professional legacy. Advertising utilizes **Social media ads (Facebook/Instagram)** and **Google Ads**, with ad copy referencing founder credentials and requiring **full control monitoring** and weekly reports.</p>
+                    </div>
+                </section>
+
+                <!-- 2. BUDGET BREAKDOWN Section -->
+                <section data-content="budget" class="content-card hidden">
+                    <h2 class="text-2xl font-bold text-violet-700 mb-4">Budget Constraint Impact & Analysis</h2>
+                    <div class="text-gray-700 space-y-4">
+                        <p class="font-semibold text-lg text-red-600">Revised Budget Constraint:</p>
+                        <p>The revised monthly budget is **EGP 17,000 for M1 and M2, and EGP 20,000 for M3**. This significantly impacts the ability to secure the highly specialized, high-priced freelance talent originally recommended for critical execution roles.</p>
+
+                        <div class="overflow-x-auto rounded-lg border">
+                            <table class="min-w-full budget-table">
+                                <thead>
+                                    <tr>
+                                        <th class="w-1/4">Required Senior Role</th>
+                                        <th class="w-1/4">Previously Benchmarked High-End Monthly Range (EGP)</th>
+                                        <th>New Budget Context (M1/M2: EGP 17,000)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Digital Marketing Strategy Consultant</td>
+                                        <td>EGP 75,000 – 120,000+</td>
+                                        <td>The lowest estimated payout range for this role starts at EGP 16,000 – 25,000 per month.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Digital Advertising & Media Buyer</td>
+                                        <td>EGP 60,000 – 120,000+</td>
+                                        <td>The lowest range starts at EGP 8,000 – 15,000 per month.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Video Content Producer/Editor</td>
+                                        <td>EGP 72,000 – 100,000+</td>
+                                        <td>The lowest range starts at EGP 12,000 – 20,000 per month.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <p class="bg-yellow-50 p-3 rounded-lg border-l-4 border-yellow-400 mt-4">
+                            The **EGP 17,000 monthly budget** sits at the lower end of the sustainable range for hiring **a single entry-level strategic lead**. This necessitates relying on the local EGP-benchmarked talent pool for basic roles (EGP 5,000 – 15,000 per month range) and **severely limits the capacity to hire the top-tier experts** (like high-skill Video Editors or Media Buyers) required for specialized, high-ROI outcomes who typically command rates exceeding EGP 50,000 monthly due to international demand.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- 3. ACTION PLAN Section -->
+                <section data-content="action-plan" class="content-card hidden">
+                    <h2 class="text-2xl font-bold text-violet-700 mb-4">90-Day Execution Roadmap</h2>
+
+                    <!-- M1 -->
+                    <div class="mb-6 p-4 border-b pb-4">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3 flex items-center">
+                            <span class="bg-violet-500 text-white w-8 h-8 flex items-center justify-center rounded-full mr-3">M1</span> Month 1: Foundation & Authority
+                        </h3>
+                        <p class="text-sm italic mb-3 text-gray-600">Primary focus is content creation, establishing foundational authority, and building necessary digital infrastructure.</p>
+                        <ul class="list-disc list-inside ml-4 space-y-2 text-sm text-gray-700">
+                            <li>**Foundational Authority & Legacy:** Create detailed, well-sourced website biographies for both founders (Ahmed Yehya and Anja Ahcin). Reference Ahmed's 2005 performance with **Julio Bocca** and reframe his administrative role (Deputy Manager of the Cairo Opera Ballet Company) as a positive evolution.</li>
+                            <li>**Video Content Production:** Produce the **"Meet the Masters" Video Series** (high-quality production) showcasing the founders' Cairo Opera connection and technical philosophy.</li>
+                            <li>**Aspirational Content Deployment:** Deploy the **"Life of a Premier Dancer" Reels** stream on Instagram/TikTok, demonstrating rigorous training and professional outcomes for Gen-Z.</li>
+                            <li>**Social Proof Launch:** Launch initial **Parent Testimonial Campaigns** focusing on character development benefits.</li>
+                            <li>**Infrastructure & Advertising Setup:** Establish Email and WhatsApp channels, implement newsletter automation, and set up **Social media ads (Facebook/Instagram)** and **Google Ads**.</li>
+                            <li>**Targeting & Monitoring:** Launch targeted ads referencing founder credentials and implement **full control monitoring** for A/B testing and weekly reports.</li>
+                        </ul>
+                    </div>
+
+                    <!-- M2 -->
+                    <div class="mb-6 p-4 border-b pb-4">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3 flex items-center">
+                            <span class="bg-violet-500 text-white w-8 h-8 flex items-center justify-center rounded-full mr-3">M2</span> Month 2: Conversion & Growth
+                        </h3>
+                        <p class="text-sm italic mb-3 text-gray-600">Focus shifts to actively converting the established audience, initiating strategic partnerships, and increasing local visibility.</p>
+                        <ul class="list-disc list-inside ml-4 space-y-2 text-sm text-gray-700">
+                            <li>**Beginner Funnel Launch:** Launch **"Premier First Step"** offer: 3 trial classes for **300 EGP** with a refund/deduction guarantee (targets ages 4–7).</li>
+                            <li>**Advanced Funnel Launch:** Host **"Professional Prep Day"** master classes (10+ students) with time-sensitive registration discounts.</li>
+                            <li>**Loyalty Activation:** Activate the **"Premier Circle" Referral Program**.</li>
+                            <li>**Local Visibility Events:** Begin executing **"Ballet in the Mall Events" (2x monthly)** in high-traffic locations.</li>
+                            <li>**Expertise Marketing:** Host the first round of **"Behind the Pointe Shoe" Workshops** (suggested fee EGP 500–750).</li>
+                            <li>**Strategic Partnerships:** Begin implementation to forge **5+ Elite School Partnerships** and initiate local business collaborations.</li>
+                            <li>**Ad Optimization:** Continue running and optimizing targeted ads based on M1 data.</li>
+                        </ul>
+                    </div>
+
+                    <!-- M3 -->
+                    <div class="mb-6 p-4">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3 flex items-center">
+                            <span class="bg-violet-500 text-white w-8 h-8 flex items-center justify-center rounded-full mr-3">M3</span> Month 3: High-Visibility & Authority
+                        </h3>
+                        <p class="text-sm italic mb-3 text-gray-600">Culminates in the high-visibility cornerstone event and solidifies the Academy's position.</p>
+                        <ul class="list-disc list-inside ml-4 space-y-2 text-sm text-gray-700">
+                            <li>**Cornerstone Event Execution:** Execute the **10-Year Anniversary Event**.</li>
+                            <li>**Venue Priority:** Prioritize hosting the main event at the **Cairo Opera House Main Hall** to provide a direct, tangible link to the professional legacy.</li>
+                            <li>**Event Content:** Release the short-form documentary or featurette emphasizing the founders' professional philosophy of **"limitless hard work."**</li>
+                            <li>**Final Consolidation:** Continue securing Elite School Partnerships and hosting "Behind the Pointe Shoe" Workshops.</li>
+                            <li>**Legacy Reinforcement:** Ensure all marketing materials leading up to the Anniversary Event reinforce the school's unique ability to have students perform in this prestigious venue.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- 4. PLATFORMS & TOOLS Section -->
+                <section data-content="platforms" class="content-card hidden">
+                    <h2 class="text-2xl font-bold text-violet-700 mb-4">Required Technical Platforms & Tools</h2>
+
+                    <div class="space-y-6">
+                        <h3 class="text-xl font-semibold text-gray-800">1. Video and Motion Graphics Production Tools (High-Cost)</h3>
+                        <p class="text-gray-700 text-sm">The specialized roles require mastery of professional software for the high-quality "Meet the Masters" Video Series and "Life of a Premier Dancer" Reels. The software costs (often USD-billed) are a factor in high freelancer rates.</p>
+                        <ul class="list-disc list-inside ml-4 text-sm text-gray-700 space-y-1">
+                            <li>**Adobe Premiere Pro:** Professional editing software required for video post-production.</li>
+                            <li>**Adobe After Effects:** Specialized tool for motion graphics and professional post-production.</li>
+                            <li>**3D modeling:** Highly specialized technical skill associated with top-tier video artists.</li>
+                        </ul>
+
+                        <h3 class="text-xl font-semibold text-gray-800">2. Advertising and Tracking Tools</h3>
+                        <p class="text-gray-700 text-sm">Required for the Digital Advertising & Media Buyer role to ensure campaign optimization and tracking integrity.</p>
+                        <ul class="list-disc list-inside ml-4 text-sm text-gray-700 space-y-1">
+                            <li>**Meta Ads:** Systems for running ads on Facebook/Instagram.</li>
+                            <li>**Google Ads:** The second required paid channel.</li>
+                            <li>**Google Tag Manager (GTM):** Essential for managing tracking integrity (including pixels) and optimizing for conversion rate optimization (CRO).</li>
+                            <li>**Platform Pixel Configuration:** Granular platform pixel configuration is a highly technical skill required for top Digital Advertising specialists.</li>
+                        </ul>
+
+                        <h3 class="text-xl font-semibold text-gray-800">3. Workflow and Management Tools (Fundamental)</h3>
+                        <ul class="list-disc list-inside ml-4 text-sm text-gray-700 space-y-1">
+                            <li>**Hootsuite:** Fundamental tool cited for routine organic responsibilities (content calendars, posting consistency).</li>
+                            <li>**Google Analytics:** Necessary for the Social Media Management Specialist to produce basic performance reports.</li>
+                            <li>**International Platforms (e.g., Upwork):** Mentioned as platforms highly-skilled Egyptian freelancers use for USD-priced contracts, which drives the high local pay rate for specialized talent.</li>
+                        </ul>
+
+                        <h3 class="text-xl font-semibold text-yellow-600 border-t pt-4 mt-6">Alternative/Free Tool Options</h3>
+                        <p class="text-sm text-gray-700">A quick guide to free or low-cost alternatives to support content creation and scheduling with limited budget.</p>
+                        <div class="space-y-4">
+                            <!-- Table of Shortened Alternatives -->
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="bg-gray-50 p-3 rounded-lg border">
+                                    <p class="font-bold text-sm">IG/TikTok Scheduler (Alt.)</p>
+                                    <p class="text-xs">**Buffer (Free):** 3 channels, 10 scheduled posts/month.</p>
+                                    <p class="text-xs">**Planable (Free):** Up to 50 total scheduled posts/month.</p>
+                                </div>
+                                <div class="bg-gray-50 p-3 rounded-lg border">
+                                    <p class="font-bold text-sm">Video Editing (Alt.)</p>
+                                    <p class="text-xs">**CapCut:** Powerful, mostly free editor for Reels/TikTok.</p>
+                                    <p class="text-xs">**DaVinci Resolve (Free):** Industry-standard professional software.</p>
+                                </div>
+                                <div class="bg-gray-50 p-3 rounded-lg border">
+                                    <p class="font-bold text-sm">AI Ad-Creative Builder (Alt.)</p>
+                                    <p class="text-xs">**Canva (Free):** Free templates and basic AI tools for ad creatives.</p>
+                                    <p class="text-xs">**Meta Ads Manager Creative Tools:** Free, built-in tools for production/testing.</p>
+                                </div>
+                                <div class="bg-gray-50 p-3 rounded-lg border">
+                                    <p class="font-bold text-sm">Arabic/English Copy (Alt.)</p>
+                                    <p class="text-xs">**Qalam (AI Writer):** Supports Arabic/English grammar, phrasing, and translation.</p>
+                                    <p class="text-xs">**Gemini/ChatGPT (Free):** Generates ad copy/bios in Arabic and English.</p>
+                                </div>
+                                <div class="bg-gray-50 p-3 rounded-lg border">
+                                    <p class="font-bold text-sm">Bulk Post Queue (Alt.)</p>
+                                    <p class="text-xs">**Meta Business Suite:** Native Meta tool for bulk scheduling FB/IG content.</p>
+                                    <p class="text-xs">**Buffer (Free):** Strong choice for basic scheduling/small queue.</p>
+                                </div>
+                                <div class="bg-gray-50 p-3 rounded-lg border">
+                                    <p class="font-bold text-sm">Forum Scraper/Keywords (Alt.)</p>
+                                    <p class="text-xs">**Google Alerts:** Free tool to monitor web mentions (news, forums).</p>
+                                    <p class="text-xs">**TweetDeck (X Pro):** Free for monitoring real-time mentions and trending keywords on X.</p>
+                                </div>
+                                <div class="bg-gray-50 p-3 rounded-lg border">
+                                    <p class="font-bold text-sm">Standard Analytics/Manager</p>
+                                    <p class="text-xs">GA4 + Tag Manager / Meta Business Manager: (Already free tools)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. CONTENT STRATEGY Section -->
+                <section data-content="content-strategy" class="content-card hidden">
+                    <h2 class="text-2xl font-bold text-violet-700 mb-4">The Inspirational Content Creation Strategy</h2>
+                    <p class="text-sm text-gray-600 mb-6">The entire strategy is driven by the Core Campaign Message: **"Beyond a Hobby: Serious Ballet Training from Cairo's Masters."**</p>
+
+                    <div class="space-y-8">
+                        <!-- Task 1 -->
+                        <div class="border-b pb-4">
+                            <h3 class="text-xl font-bold text-gray-800">1. "Meet the Masters" Video Series / Authority Video</h3>
+                            <p class="mt-2 text-sm text-gray-700">**Overview:** High-quality, short-form documentary/featurette establishing founders' authority. Deployed in **Month 1 (M1)**.</p>
+                            <p class="text-xs italic mt-1 text-gray-500">**Narrative Focus:** Fuse the Legacy Narrative (Ahmed's institutional leader journey) with the Power Duo Narrative (their chemistry as "partners in dance and life" and the "best known ballet pair in Egypt"). Showcase Cairo Opera connection and technical philosophy.</p>
+                            <p class="text-xs font-semibold mt-1 text-gray-600">Actions: Incorporate archival photos/footage (e.g., Romeo and Juliet) and include student testimonials. Requires Video Content Producer/Editor (Premiere Pro, After Effects).</p>
+                        </div>
+
+                        <!-- Task 2 -->
+                        <div class="border-b pb-4">
+                            <h3 class="text-xl font-bold text-gray-800">2. Foundational Authority (Website Biographies & Media Kit)</h3>
+                            <p class="mt-2 text-sm text-gray-700">**Overview:** Detailed, well-sourced website biographies and media kit content. Must be live on the Website in **Month 1 (M1)**.</p>
+                            <p class="text-xs italic mt-1 text-gray-500">**Narrative Focus:** Highlight Ahmed Yehya's ascent to Principal Dancer (2000) and his administrative role (Deputy Manager since 2021). Emphasize Anja Ahcin's Serbian background, competition wins, and **3rd place in Premio Roma Competition (2006)** (International Bridge Narrative).</p>
+                            <p class="text-xs font-semibold mt-1 text-gray-600">Actions: Explicitly list Ahmed's highly marketable milestone: performing the lead role of Basil alongside **Julio Bocca in Don Quixote (2005)**. Requires Copywriter for meticulous sourcing and structuring.</p>
+                        </div>
+
+                        <!-- Task 3 -->
+                        <div class="border-b pb-4">
+                            <h3 class="text-xl font-bold text-gray-800">3. "Life of a Premier Dancer" Reels Stream</h3>
+                            <p class="mt-2 text-sm text-gray-700">**Overview:** Consistent short-form video content (Reels, TikTok) contrasting recreational hobby dance with the rigorous, professional environment. Deployment begins in **Month 1 (M1)** and continues into M2.</p>
+                            <p class="text-xs italic mt-1 text-gray-500">**Narrative Focus:** Visually emphasize the founders' philosophy of **"limitless hard work"** by showcasing the actual training, not just performances, to justify the school's serious position.</p>
+                            <p class="text-xs font-semibold mt-1 text-gray-600">Actions: Create content that resonates best with Gen-Z (student spotlights, instructional content). Requires Video Content Producer/Editor and Social Media Management Specialist.</p>
+                        </div>
+
+                        <!-- Task 4 -->
+                        <div class="border-b pb-4">
+                            <h3 class="text-xl font-bold text-gray-800">4. Parent Testimonial Campaigns</h3>
+                            <p class="mt-2 text-sm text-gray-700">**Overview:** Continuous social proof campaign using quotes, stories, and videos from current families. Launch in **Month 1 (M1)** and maintain **Ongoing** deployment across all platforms.</p>
+                            <p class="text-xs italic mt-1 text-gray-500">**Narrative Focus:** Focus on **character development benefits** and holistic growth (e.g., overcoming self-consciousness). Emphasize the nurturing environment built on mentorship and holistic development.</p>
+                            <p class="text-xs font-semibold mt-1 text-gray-600">Actions: Use authentic success stories to reinforce the belief that the school offers more than just dance—it builds character. Managed by Social Media Management Specialist and Copywriter.</p>
+                        </div>
+
+                        <!-- Task 5 -->
+                        <div class="border-b pb-4">
+                            <h3 class="text-xl font-bold text-gray-800">5. Conversion Funnel (Premier First Step Trial Offer)</h3>
+                            <p class="mt-2 text-sm text-gray-700">**Overview:** Explicit, low-risk offer: **3 trial classes for 300 EGP** with a clear refund/deduction guarantee. Launch in **Month 2 (M2)** to capture M1 traffic.</p>
+                            <p class="text-xs italic mt-1 text-gray-500">**Narrative Focus:** Highlight the simplicity of the "first step" and the peace of mind of the guarantee. Tone should be welcoming but serious. **Targeting:** Specifically targets **Beginners aged 4–7**.</p>
+                            <p class="text-xs font-semibold mt-1 text-gray-600">Actions: Promoted via Targeted Ads. Digital Advertising & Media Buyer must execute the campaign with **full control monitoring** and ensure conversion tracking integrity (pixels, GTM).</p>
+                        </div>
+
+                        <!-- Task 6 -->
+                        <div class="border-b pb-4">
+                            <h3 class="text-xl font-bold text-gray-800">6. Expertise Marketing ("Behind the Pointe Shoe" Workshops)</h3>
+                            <p class="mt-2 text-sm text-gray-700">**Overview:** Specialized technical knowledge workshops designed by the founders, serving as a revenue stream and credibility amplifier. Host first round in **Month 2 (M2)**. **Pricing:** Suggested fee of **EGP 500–750**.</p>
+                            <p class="text-xs italic mt-1 text-gray-500">**Narrative Focus:** Emphasize the unique synergy between Ahmed’s **institutional authority** (Deputy Manager) and Anja’s **global pedigree** (Premio Roma) to highlight world-class depth.</p>
+                            <p class="text-xs font-semibold mt-1 text-gray-600">Actions: Reinforce the Academy's technical depth and professional pathway, differentiating it from recreational focus.</p>
+                        </div>
+
+                        <!-- Task 7 -->
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800">7. 10-Year Anniversary Event Featurette (Cornerstone Content)</h3>
+                            <p class="mt-2 text-sm text-gray-700">**Overview:** Short-form documentary/featurette designed as the centerpiece of the M3 capstone event. Release in **Month 3 (M3)**.</p>
+                            <p class="text-xs italic mt-1 text-gray-500">**Narrative Focus:** Focus on the founders' professional philosophy of **"limitless hard work."** Reinforce the unique prestige derived from the founders’ ability to have students perform in the **Cairo Opera House Main Hall**.</p>
+                            <p class="text-xs font-semibold mt-1 text-gray-600">Actions: The Digital Marketing Strategy Consultant must insist on the Cairo Opera House Main Hall as the primary venue goal for a direct, powerful link to the founders' legacy.</p>
+                        </div>
+
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navItems = document.querySelectorAll('.nav-item');
+            const contentSections = document.querySelectorAll('[data-content]');
+            const mainTitle = document.getElementById('main-title');
+
+            // Map section keys to user-friendly titles
+            const titleMap = {
+                'dashboard': 'Dashboard (IMC Overview)',
+                'budget': 'Budget Breakdown',
+                'action-plan': '90-Day Action Plan',
+                'platforms': 'Platforms & Tools',
+                'content-strategy': 'Inspirational Content Strategy'
+            };
+
+            function showSection(sectionId) {
+                // 1. Update Title
+                mainTitle.textContent = titleMap[sectionId] || 'Strategy Platform';
+
+                // 2. Hide all content sections and remove active class from nav
+                contentSections.forEach(section => {
+                    section.classList.add('hidden');
+                });
+                navItems.forEach(item => {
+                    item.classList.remove('active');
+                });
+
+                // 3. Show the requested section and add active class to its nav item
+                const targetSection = document.querySelector(`[data-content="${sectionId}"]`);
+                if (targetSection) {
+                    targetSection.classList.remove('hidden');
+                }
+                const targetNavItem = document.querySelector(`[data-section="${sectionId}"]`);
+                if (targetNavItem) {
+                    targetNavItem.classList.add('active');
+                }
+            }
+
+            // Add event listeners to navigation items
+            navItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    const sectionId = e.currentTarget.getAttribute('data-section');
+                    showSection(sectionId);
+                });
+            });
+
+            // Initialize the view to the Dashboard
+            showSection('dashboard');
+        });
+    </script>
+</body>
+</html>
